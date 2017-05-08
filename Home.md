@@ -28,4 +28,13 @@ Inject the IEventHub into the publishing class and call Enqueue with the name of
         }
     }
 
+### Handling Events
 
+    public class EventHandler
+    {
+        [StringMatchListener("SomeEvent")]
+        public void HandleEvent()
+        {
+            //Do some stuff
+        }
+    }
