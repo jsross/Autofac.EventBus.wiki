@@ -22,7 +22,7 @@ Inject the IEventHub into the publishing class and call Enqueue
         {
             //Do some stuff
 
-            _eventManager.Enqueue("SomeEvent", new { multiStepTask = multiStepTask });
+            _eventManager.Enqueue("SomeEvent");
         }
     }
 
