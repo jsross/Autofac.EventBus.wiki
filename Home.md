@@ -6,7 +6,9 @@ See http://docs.autofac.org/en/latest/advanced/interceptors.html#enable-intercep
 
 ### Publishing Events
 
-Inject the IEventHub into the publishing class and call Enqueue
+Associate publishing class with EventPublisherInterceptor (see http://docs.autofac.org/en/latest/advanced/interceptors.html#associate-interceptors-with-types-to-be-intercepted)
+
+Inject the IEventHub into the publishing class and call Enqueue with the name of the event.
 
     [Intercept(typeof(EventPublisherInterceptor))]
     public class Manager : IManager
