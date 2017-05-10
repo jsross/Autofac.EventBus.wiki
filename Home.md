@@ -51,7 +51,7 @@ Inject the IEventHub into the publishing class and call Enqueue with the name of
     //Register the listening class
     builder.RegisterType<EventHandler>();
 
-    //Register the WorkflowModule with the assembly that has the listening class
+    //Register the WorkflowModule with the assembly that contains the listening class
     //This will also register the EventPublisherInterceptor and the IEventHub
     builder.RegisterModule(new WorkflowModule(typeof(EventHandler).Assembly));
 
