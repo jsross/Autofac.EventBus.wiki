@@ -42,16 +42,19 @@ Inject the IEventHub into the publishing class and call Enqueue with the name of
 ### Configuration
 
     var builder = new ContainerBuilder();
-    
+
+    //Register the publishing class
     builder.RegisterType<Manager>()
            .As<IManager>()
-           .InstancePerLifetimeScope()
            .EnableInterfaceInterceptors();
 
-    builder.RegisterType<EventHandler>()
-           .InstancePerLifetimeScope();
+    //Register the listening class
+    builder.RegisterType<EventHandler>();
 
-    //Register the WorkflowModule with the assembly 
-    builder.RegisterModule(new WorkflowModule(Assembly.Load("Sample1")));
+    //Register the WorkflowModule with the assembly that has the listening class
+    //This will also register the EventPublisherInterceptor and the IEventHub
+    builder.RegisterModule(new WorkflowModule(typeof(EventHandler).Assembly));
 
     var container = builder.Build();
+
+    return container;
