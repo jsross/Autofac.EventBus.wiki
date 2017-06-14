@@ -5,20 +5,20 @@ Associate publishing class with EventPublisherInterceptor (see http://docs.autof
 Inject the IEventHub into the publishing class and call Enqueue with the name of the event.
 
     [Intercept(typeof(EventPublisherInterceptor))]
-    public class Manager : IManager
+    public class Manager
     {
-        private IEventHub _eventManager;
+        private IBus _bus;
 
-        public Manager(IEventHub eventManager)
+        public Manager(IBus bus)
         {
-            _eventManager = eventManager;
+            _bus = bus;
         }
 
-        public void DoSomething()
+        public virtual void DoSomething()
         {
             //Do some stuff
 
-            _eventManager.Enqueue("SomeEvent");
+            _bus.Post("SomeEvent");
         }
     }
 
@@ -39,15 +39,14 @@ Inject the IEventHub into the publishing class and call Enqueue with the name of
 
     //Register the publishing class
     builder.RegisterType<Manager>()
-           .As<IManager>()
-           .EnableInterfaceInterceptors();
+           .EnableClassInterceptors();
 
     //Register the listening class
     builder.RegisterType<EventHandler>();
 
     //Register the WorkflowModule with the assembly that contains the listening class
     //This will also register the EventPublisherInterceptor and the IEventHub
-    builder.RegisterModule(new WorkflowModule(typeof(EventHandler).Assembly));
+    builder.RegisterModule(new ConfigModule(typeof(EventHandler).Assembly));
 
     var container = builder.Build();
 
