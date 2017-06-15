@@ -1,4 +1,6 @@
-This is a rough prototype of a event bus framework. The basic premise is to decouple related workflows of a larger business workflow process by using Autofac interception to create an event publishing/listening framework. The framework should be as non invasive as possible and easy to read/use.
+This is a rough prototype of a event bus framework. My main goal in this project has been to create a event management system that I could use in my business layer to ease the pain of creating complex business workflows. 
 
-See http://docs.autofac.org/en/latest/advanced/interceptors.html
-
+The EventBus framework should be...
+* Easy to use (low learning curve)
+* Easy to use
+* Non invasive
