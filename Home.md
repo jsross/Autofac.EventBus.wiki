@@ -2,5 +2,5 @@ This is a rough prototype of a event bus framework. My main goal in this project
 
 The EventBus framework should be...
 * Easy to use (low learning curve)
-* Easy to use
+* Easy to read
 * Non invasive
